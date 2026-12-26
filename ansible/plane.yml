@@ -1,0 +1,40 @@
+- hosts: plane
+  become: true
+  vars:
+    url: https://plane.parac.fyi
+  tasks:
+    - name: API settings
+      ansible.builtin.lineinfile:
+        path: /opt/plane/apps/api/.env
+        regexp: "^{{ item.key }}="
+        line: "{{ item.key }}={{ item.value }}"
+      loop: "{{ settings | dict2items }}"
+      vars:
+        settings:
+          WEB_URL: "{{ url }}"
+          CORS_ALLOWED_ORIGINS: "{{ url }}"
+          APP_BASE_URL: "{{ url }}"
+          ADMIN_BASE_URL: "{{ url }}"
+          SPACE_BASE_URL: "{{ url }}"
+          LIVE_BASE_URL: "{{ url }}"
+          MINIO_ENDPOINT_SSL: "1"
+      notify: reboot
+
+    - name: Frontend URLs
+      ansible.builtin.replace:
+        path: "/opt/plane/apps/{{ item }}/.env"
+        regexp: '^(VITE_\w+_BASE_URL)=.*$'
+        replace: '\1={{ url }}'
+      loop: [web, admin, space]
+      notify: [rebuild, reboot]
+
+  handlers:
+    - name: rebuild
+      ansible.builtin.command: pnpm turbo run build --filter=web --filter=admin --filter=space
+      args:
+        chdir: /opt/plane
+      environment:
+        NODE_OPTIONS: --max-old-space-size=4096
+
+    - name: reboot
+      ansible.builtin.reboot:
