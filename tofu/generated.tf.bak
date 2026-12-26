@@ -1,0 +1,986 @@
+# __generated__ by OpenTofu
+# Please review these resources and move them into your main configuration files.
+
+# __generated__ by OpenTofu
+resource "proxmox_virtual_environment_container" "ddns_changer" {
+  delete_unreferenced_disks_on_destroy = false
+  description                          = ""
+  environment_variables                = {}
+  hook_script_file_id                  = ""
+  migrate                              = false
+  node_name                            = "proxmox"
+  pool_id                              = null
+  protection                           = false
+  purge_on_destroy                     = true
+  start_on_boot                        = false
+  started                              = false
+  tags                                 = []
+  template                             = false
+  timeout_clone                        = 1800
+  timeout_create                       = 1800
+  timeout_delete                       = 60
+  timeout_migrate                      = 1800
+  timeout_update                       = 1800
+  unprivileged                         = true
+  vm_id                                = null
+  console {
+    enabled   = true
+    tty_count = 2
+    type      = "tty"
+  }
+  disk {
+    acl           = false
+    datastore_id  = "local-lvm"
+    mount_options = []
+    quota         = false
+    replicate     = true
+    size          = 1
+  }
+  features {
+    fuse    = false
+    keyctl  = false
+    mknod   = false
+    mount   = []
+    nesting = true
+  }
+  initialization {
+    entrypoint = ""
+    hostname   = "ddns-changer"
+    ip_config {
+      ipv4 {
+        address = "dhcp"
+        gateway = ""
+      }
+    }
+  }
+  memory {
+    dedicated = 256
+    swap      = 256
+  }
+  network_interface {
+    bridge       = "vmbr0"
+    enabled      = true
+    firewall     = true
+    host_managed = false
+    mac_address  = "BC:24:11:90:A3:4F"
+    mtu          = 0
+    name         = "eth0"
+    rate_limit   = 0
+    vlan_id      = 0
+  }
+  operating_system {
+    template_file_id = ""
+    type             = "alpine"
+  }
+}
+
+# __generated__ by OpenTofu
+resource "proxmox_virtual_environment_vm" "docker" {
+  acpi                                 = true
+  bios                                 = "seabios"
+  boot_order                           = ["scsi0", "ide2", "net0"]
+  delete_unreferenced_disks_on_destroy = true
+  description                          = ""
+  hook_script_file_id                  = ""
+  hotplug                              = null
+  keyboard_layout                      = "en-us"
+  kvm_arguments                        = ""
+  mac_addresses                        = ["BC:24:11:CE:61:41"]
+  machine                              = ""
+  migrate                              = false
+  name                                 = "docker"
+  network_device = [{
+    bridge       = "vmbr0"
+    disconnected = false
+    enabled      = true
+    firewall     = true
+    mac_address  = "BC:24:11:CE:61:41"
+    model        = "virtio"
+    mtu          = 0
+    queues       = 0
+    rate_limit   = 0
+    trunks       = ""
+    vlan_id      = 0
+  }]
+  node_name           = "proxmox"
+  on_boot             = false
+  pool_id             = ""
+  protection          = false
+  purge_on_destroy    = true
+  reboot              = false
+  reboot_after_update = true
+  scsi_hardware       = "virtio-scsi-single"
+  started             = false
+  stop_on_destroy     = false
+  tablet_device       = true
+  tags                = []
+  template            = false
+  timeout_clone       = 1800
+  timeout_create      = 1800
+  timeout_migrate     = 1800
+  timeout_reboot      = 1800
+  timeout_shutdown_vm = 1800
+  timeout_start_vm    = 1800
+  timeout_stop_vm     = 300
+  vm_id               = 180
+  cdrom {
+    file_id   = "local:iso/ubuntu-26.04-live-server-amd64.iso"
+    interface = "ide2"
+  }
+  cpu {
+    affinity     = ""
+    architecture = ""
+    cores        = 1
+    flags        = []
+    hotplugged   = 0
+    limit        = 0
+    numa         = false
+    sockets      = 1
+    type         = "x86-64-v2-AES"
+    units        = 0
+  }
+  disk {
+    aio               = "io_uring"
+    backup            = true
+    cache             = "none"
+    datastore_id      = "local-lvm"
+    discard           = "ignore"
+    file_format       = "raw"
+    file_id           = ""
+    import_from       = ""
+    interface         = "scsi0"
+    iothread          = true
+    path_in_datastore = "vm-180-disk-0"
+    queues            = 0
+    replicate         = true
+    serial            = ""
+    size              = 30
+    ssd               = false
+  }
+  memory {
+    dedicated      = 2048
+    floating       = 0
+    hugepages      = ""
+    keep_hugepages = false
+    shared         = 0
+  }
+  operating_system {
+    type = "l26"
+  }
+}
+
+# __generated__ by OpenTofu
+resource "proxmox_virtual_environment_container" "i2p" {
+  delete_unreferenced_disks_on_destroy = false
+  description                          = ""
+  environment_variables                = {}
+  hook_script_file_id                  = ""
+  migrate                              = false
+  node_name                            = "proxmox"
+  pool_id                              = null
+  protection                           = false
+  purge_on_destroy                     = true
+  start_on_boot                        = true
+  started                              = true
+  tags                                 = []
+  template                             = false
+  timeout_clone                        = 1800
+  timeout_create                       = 1800
+  timeout_delete                       = 60
+  timeout_migrate                      = 1800
+  timeout_update                       = 1800
+  unprivileged                         = true
+  vm_id                                = null
+  console {
+    enabled   = true
+    tty_count = 2
+    type      = "tty"
+  }
+  disk {
+    acl           = false
+    datastore_id  = "local-lvm"
+    mount_options = []
+    quota         = false
+    replicate     = true
+    size          = 4
+  }
+  features {
+    fuse    = false
+    keyctl  = false
+    mknod   = false
+    mount   = []
+    nesting = true
+  }
+  initialization {
+    entrypoint = ""
+    hostname   = "i2p"
+    ip_config {
+      ipv4 {
+        address = "192.168.1.99/24"
+        gateway = "192.168.1.1"
+      }
+    }
+  }
+  memory {
+    dedicated = 512
+    swap      = 512
+  }
+  network_interface {
+    bridge       = "vmbr0"
+    enabled      = true
+    firewall     = true
+    host_managed = false
+    mac_address  = "BC:24:11:2C:14:57"
+    mtu          = 0
+    name         = "eth0"
+    rate_limit   = 0
+    vlan_id      = 0
+  }
+  operating_system {
+    template_file_id = ""
+    type             = "debian"
+  }
+}
+
+# __generated__ by OpenTofu
+resource "proxmox_virtual_environment_container" "nginxproxymanager" {
+  delete_unreferenced_disks_on_destroy = false
+  description                          = "<div align='center'>\n  <a href='https://community-scripts.org' target='_blank' rel='noopener noreferrer'>\n    <img src='https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/misc/images/logo-81x112.png' alt='Logo' style='width:81px;height:112px;'/>\n  </a>\n\n  <h2 style='font-size: 24px; margin: 20px 0;'>Nginx Proxy Manager LXC</h2>\n\n  <p style='margin: 16px 0;'>\n    <a href='https://community-scripts.org/donate' target='_blank' rel='noopener noreferrer'>\n      <img src='https://img.shields.io/badge/❤️-Sponsoring%20%26%20Donations-FF5E5B' alt='Sponsoring and donations' />\n    </a>\n  </p>\n\n  <p style='margin: 12px 0;'>\n    <a href='https://community-scripts.org/scripts/nginxproxymanager' target='_blank' rel='noopener noreferrer'>\n      <img src='https://img.shields.io/badge/📦-Open%20Script%20Page-00617f' alt='Open script page' />\n    </a>\n  </p>\n\n  <span style='margin: 0 10px;'>\n    <i class=\"fa fa-github fa-fw\" style=\"color: #f5f5f5;\"></i>\n    <a href='https://github.com/community-scripts/ProxmoxVE' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>GitHub</a>\n  </span>\n  <span style='margin: 0 10px;'>\n    <i class=\"fa fa-comments fa-fw\" style=\"color: #f5f5f5;\"></i>\n    <a href='https://github.com/community-scripts/ProxmoxVE/discussions' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>Discussions</a>\n  </span>\n  <span style='margin: 0 10px;'>\n    <i class=\"fa fa-exclamation-circle fa-fw\" style=\"color: #f5f5f5;\"></i>\n    <a href='https://github.com/community-scripts/ProxmoxVE/issues' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>Issues</a>\n  </span>\n</div>\n"
+  environment_variables                = {}
+  hook_script_file_id                  = ""
+  migrate                              = false
+  node_name                            = "proxmox"
+  pool_id                              = null
+  protection                           = false
+  purge_on_destroy                     = true
+  start_on_boot                        = true
+  started                              = true
+  tags                                 = ["community-script", "proxy"]
+  template                             = false
+  timeout_clone                        = 1800
+  timeout_create                       = 1800
+  timeout_delete                       = 60
+  timeout_migrate                      = 1800
+  timeout_update                       = 1800
+  unprivileged                         = true
+  vm_id                                = null
+  console {
+    enabled   = true
+    tty_count = 2
+    type      = "tty"
+  }
+  cpu {
+    architecture = "amd64"
+    cores        = 2
+    limit        = 0
+    units        = 0
+  }
+  disk {
+    acl           = false
+    datastore_id  = "local-lvm"
+    mount_options = []
+    quota         = false
+    replicate     = true
+    size          = 8
+  }
+  features {
+    fuse    = false
+    keyctl  = true
+    mknod   = false
+    mount   = []
+    nesting = true
+  }
+  initialization {
+    entrypoint = ""
+    hostname   = "nginxproxymanager"
+    ip_config {
+      ipv4 {
+        address = "192.168.1.126/24"
+        gateway = "192.168.1.1"
+      }
+    }
+  }
+  memory {
+    dedicated = 2048
+    swap      = 512
+  }
+  network_interface {
+    bridge       = "vmbr0"
+    enabled      = true
+    firewall     = false
+    host_managed = false
+    mac_address  = "BC:24:11:DA:99:E2"
+    mtu          = 0
+    name         = "eth0"
+    rate_limit   = 0
+    vlan_id      = 0
+  }
+  operating_system {
+    template_file_id = ""
+    type             = "debian"
+  }
+}
+
+# __generated__ by OpenTofu
+resource "proxmox_virtual_environment_container" "tailscale" {
+  delete_unreferenced_disks_on_destroy = false
+  description                          = ""
+  environment_variables                = {}
+  hook_script_file_id                  = ""
+  migrate                              = false
+  node_name                            = "proxmox"
+  pool_id                              = null
+  protection                           = false
+  purge_on_destroy                     = true
+  start_on_boot                        = true
+  started                              = true
+  tags                                 = []
+  template                             = false
+  timeout_clone                        = 1800
+  timeout_create                       = 1800
+  timeout_delete                       = 60
+  timeout_migrate                      = 1800
+  timeout_update                       = 1800
+  unprivileged                         = false
+  vm_id                                = null
+  console {
+    enabled   = true
+    tty_count = 2
+    type      = "tty"
+  }
+  device_passthrough {
+    deny_write = false
+    gid        = 0
+    mode       = "0660"
+    path       = "/dev/net/tun"
+    uid        = 0
+  }
+  disk {
+    acl           = false
+    datastore_id  = "local-lvm"
+    mount_options = []
+    quota         = false
+    replicate     = true
+    size          = 1
+  }
+  initialization {
+    entrypoint = ""
+    hostname   = "tailscale"
+    ip_config {
+      ipv4 {
+        address = "192.168.1.165/24"
+        gateway = "192.168.1.1"
+      }
+    }
+  }
+  memory {
+    dedicated = 256
+    swap      = 256
+  }
+  network_interface {
+    bridge       = "vmbr0"
+    enabled      = true
+    firewall     = true
+    host_managed = false
+    mac_address  = "BC:24:11:62:00:BA"
+    mtu          = 0
+    name         = "eth0"
+    rate_limit   = 0
+    vlan_id      = 0
+  }
+  operating_system {
+    template_file_id = ""
+    type             = "alpine"
+  }
+}
+
+# __generated__ by OpenTofu
+resource "proxmox_virtual_environment_container" "alpine_wireguard" {
+  delete_unreferenced_disks_on_destroy = false
+  description                          = "<div align='center'>\n  <a href='https://community-scripts.org' target='_blank' rel='noopener noreferrer'>\n    <img src='https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/misc/images/logo-81x112.png' alt='Logo' style='width:81px;height:112px;'/>\n  </a>\n\n  <h2 style='font-size: 24px; margin: 20px 0;'>Alpine-Wireguard LXC</h2>\n\n  <p style='margin: 16px 0;'>\n    <a href='https://community-scripts.org/donate' target='_blank' rel='noopener noreferrer'>\n      <img src='https://img.shields.io/badge/❤️-Sponsoring%20%26%20Donations-FF5E5B' alt='Sponsoring and donations' />\n    </a>\n  </p>\n\n  <p style='margin: 12px 0;'>\n    <a href='https://community-scripts.org/scripts/alpine-wireguard' target='_blank' rel='noopener noreferrer'>\n      <img src='https://img.shields.io/badge/📦-Open%20Script%20Page-00617f' alt='Open script page' />\n    </a>\n  </p>\n\n  <span style='margin: 0 10px;'>\n    <i class=\"fa fa-github fa-fw\" style=\"color: #f5f5f5;\"></i>\n    <a href='https://github.com/community-scripts/ProxmoxVE' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>GitHub</a>\n  </span>\n  <span style='margin: 0 10px;'>\n    <i class=\"fa fa-comments fa-fw\" style=\"color: #f5f5f5;\"></i>\n    <a href='https://github.com/community-scripts/ProxmoxVE/discussions' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>Discussions</a>\n  </span>\n  <span style='margin: 0 10px;'>\n    <i class=\"fa fa-exclamation-circle fa-fw\" style=\"color: #f5f5f5;\"></i>\n    <a href='https://github.com/community-scripts/ProxmoxVE/issues' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>Issues</a>\n  </span>\n</div>\n"
+  environment_variables                = {}
+  hook_script_file_id                  = ""
+  migrate                              = false
+  node_name                            = "proxmox"
+  pool_id                              = null
+  protection                           = false
+  purge_on_destroy                     = true
+  start_on_boot                        = true
+  started                              = true
+  tags                                 = ["alpine", "community-script", "vpn"]
+  template                             = false
+  timeout_clone                        = 1800
+  timeout_create                       = 1800
+  timeout_delete                       = 60
+  timeout_migrate                      = 1800
+  timeout_update                       = 1800
+  unprivileged                         = true
+  vm_id                                = null
+  console {
+    enabled   = true
+    tty_count = 2
+    type      = "tty"
+  }
+  disk {
+    acl           = false
+    datastore_id  = "local-lvm"
+    mount_options = []
+    quota         = false
+    replicate     = true
+    size          = 1
+  }
+  features {
+    fuse    = false
+    keyctl  = true
+    mknod   = false
+    mount   = []
+    nesting = true
+  }
+  initialization {
+    entrypoint = ""
+    hostname   = "alpine-wireguard"
+    ip_config {
+      ipv4 {
+        address = "192.168.1.100/24"
+        gateway = "192.168.1.1"
+      }
+    }
+  }
+  memory {
+    dedicated = 256
+    swap      = 512
+  }
+  network_interface {
+    bridge       = "vmbr0"
+    enabled      = true
+    firewall     = false
+    host_managed = false
+    mac_address  = "BC:24:11:AB:10:A5"
+    mtu          = 0
+    name         = "eth0"
+    rate_limit   = 0
+    vlan_id      = 0
+  }
+  operating_system {
+    template_file_id = ""
+    type             = "alpine"
+  }
+}
+
+# __generated__ by OpenTofu
+resource "proxmox_virtual_environment_container" "immich" {
+  delete_unreferenced_disks_on_destroy = false
+  description                          = "\n<div align='center'>\n  <a href='https://community-scripts.org' target='_blank' rel='noopener noreferrer'>\n    <img src='https://raw.githubusercontent.com/community-scripts/core/main/images/logo-description.png' alt='Community-Scripts' width='192' height='112' style='width:192px;height:112px;'/>\n  </a>\n\n  <h2 style='font-size: 24px; margin: 20px 0;'>immich LXC</h2>\n\n  <p style='margin: 16px 0;'>\n    <a href='https://community-scripts.org/donate' target='_blank' rel='noopener noreferrer'>\n      <img src='https://img.shields.io/badge/%E2%9D%A4%EF%B8%8F-Sponsoring%20%26%20Donations-FF5E5B' alt='Sponsoring and donations' />\n    </a>\n  </p>\n\n  <p style='margin: 12px 0;'>\n    <a href='https://community-scripts.org/scripts/immich' target='_blank' rel='noopener noreferrer'>\n      <img src='https://img.shields.io/badge/%F0%9F%93%A6-Open%20Script%20Page-00617f' alt='Open script page' />\n    </a>\n  </p>\n\n  <span style='margin: 0 10px;'>\n    <i class=\"fa fa-github fa-fw\" style=\"color: #f5f5f5;\"></i>\n    <a href='https://github.com/community-scripts/ProxmoxVE' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>GitHub</a>\n  </span>\n  <span style='margin: 0 10px;'>\n    <i class=\"fa fa-comments fa-fw\" style=\"color: #f5f5f5;\"></i>\n    <a href='https://github.com/community-scripts/ProxmoxVE/discussions' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>Discussions</a>\n  </span>\n  <span style='margin: 0 10px;'>\n    <i class=\"fa fa-exclamation-circle fa-fw\" style=\"color: #f5f5f5;\"></i>\n    <a href='https://github.com/community-scripts/ProxmoxVE/issues' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>Issues</a>\n  </span>\n</div>\n"
+  environment_variables                = {}
+  hook_script_file_id                  = ""
+  migrate                              = false
+  node_name                            = "proxmox"
+  pool_id                              = null
+  protection                           = false
+  purge_on_destroy                     = true
+  start_on_boot                        = true
+  started                              = true
+  tags                                 = ["community-script", "photos"]
+  template                             = false
+  timeout_clone                        = 1800
+  timeout_create                       = 1800
+  timeout_delete                       = 60
+  timeout_migrate                      = 1800
+  timeout_update                       = 1800
+  unprivileged                         = true
+  vm_id                                = null
+  console {
+    enabled   = true
+    tty_count = 2
+    type      = "tty"
+  }
+  cpu {
+    architecture = "amd64"
+    cores        = 4
+    limit        = 0
+    units        = 0
+  }
+  device_passthrough {
+    deny_write = false
+    gid        = 992
+    mode       = "0660"
+    path       = "/dev/dri/renderD128"
+    uid        = 0
+  }
+  device_passthrough {
+    deny_write = false
+    gid        = 44
+    mode       = "0660"
+    path       = "/dev/dri/card0"
+    uid        = 0
+  }
+  disk {
+    acl           = false
+    datastore_id  = "HDD1"
+    mount_options = []
+    quota         = false
+    replicate     = true
+    size          = 60
+  }
+  features {
+    fuse    = false
+    keyctl  = true
+    mknod   = false
+    mount   = []
+    nesting = true
+  }
+  initialization {
+    entrypoint = ""
+    hostname   = "immich"
+    ip_config {
+      ipv4 {
+        address = "192.168.1.166/24"
+        gateway = "192.168.1.1"
+      }
+    }
+  }
+  memory {
+    dedicated = 6144
+    swap      = 512
+  }
+  network_interface {
+    bridge       = "vmbr0"
+    enabled      = true
+    firewall     = false
+    host_managed = false
+    mac_address  = "BC:24:11:CD:2D:B5"
+    mtu          = 0
+    name         = "eth0"
+    rate_limit   = 0
+    vlan_id      = 0
+  }
+  operating_system {
+    template_file_id = ""
+    type             = "debian"
+  }
+}
+
+# __generated__ by OpenTofu
+resource "proxmox_virtual_environment_container" "sftpgo" {
+  delete_unreferenced_disks_on_destroy = false
+  description                          = "\n<div align='center'>\n  <a href='https://community-scripts.org' target='_blank' rel='noopener noreferrer'>\n    <img src='https://raw.githubusercontent.com/community-scripts/core/main/images/logo-description.png' alt='Community-Scripts' width='192' height='112' style='width:192px;height:112px;'/>\n  </a>\n\n  <h2 style='font-size: 24px; margin: 20px 0;'>SFTPGo LXC</h2>\n\n  <p style='margin: 16px 0;'>\n    <a href='https://community-scripts.org/donate' target='_blank' rel='noopener noreferrer'>\n      <img src='https://img.shields.io/badge/%E2%9D%A4%EF%B8%8F-Sponsoring%20%26%20Donations-FF5E5B' alt='Sponsoring and donations' />\n    </a>\n  </p>\n\n  <p style='margin: 12px 0;'>\n    <a href='https://community-scripts.org/scripts/sftpgo' target='_blank' rel='noopener noreferrer'>\n      <img src='https://img.shields.io/badge/%F0%9F%93%A6-Open%20Script%20Page-00617f' alt='Open script page' />\n    </a>\n  </p>\n\n  <span style='margin: 0 10px;'>\n    <i class=\"fa fa-github fa-fw\" style=\"color: #f5f5f5;\"></i>\n    <a href='https://github.com/community-scripts/ProxmoxVE' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>GitHub</a>\n  </span>\n  <span style='margin: 0 10px;'>\n    <i class=\"fa fa-comments fa-fw\" style=\"color: #f5f5f5;\"></i>\n    <a href='https://github.com/community-scripts/ProxmoxVE/discussions' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>Discussions</a>\n  </span>\n  <span style='margin: 0 10px;'>\n    <i class=\"fa fa-exclamation-circle fa-fw\" style=\"color: #f5f5f5;\"></i>\n    <a href='https://github.com/community-scripts/ProxmoxVE/issues' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>Issues</a>\n  </span>\n</div>\n"
+  environment_variables                = {}
+  hook_script_file_id                  = ""
+  migrate                              = false
+  node_name                            = "proxmox"
+  pool_id                              = null
+  protection                           = false
+  purge_on_destroy                     = true
+  start_on_boot                        = true
+  started                              = true
+  tags                                 = ["community-script", "ftp", "sftp"]
+  template                             = false
+  timeout_clone                        = 1800
+  timeout_create                       = 1800
+  timeout_delete                       = 60
+  timeout_migrate                      = 1800
+  timeout_update                       = 1800
+  unprivileged                         = true
+  vm_id                                = null
+  console {
+    enabled   = true
+    tty_count = 2
+    type      = "tty"
+  }
+  cpu {
+    architecture = "amd64"
+    cores        = 2
+    limit        = 0
+    units        = 0
+  }
+  disk {
+    acl           = false
+    datastore_id  = "HDD1"
+    mount_options = []
+    quota         = false
+    replicate     = true
+    size          = 25
+  }
+  features {
+    fuse    = false
+    keyctl  = true
+    mknod   = false
+    mount   = []
+    nesting = true
+  }
+  initialization {
+    entrypoint = ""
+    hostname   = "sftpgo"
+    ip_config {
+      ipv4 {
+        address = "192.168.1.103/24"
+        gateway = "192.168.1.1"
+      }
+    }
+  }
+  memory {
+    dedicated = 2048
+    swap      = 512
+  }
+  network_interface {
+    bridge       = "vmbr0"
+    enabled      = true
+    firewall     = false
+    host_managed = false
+    mac_address  = "BC:24:11:69:92:58"
+    mtu          = 0
+    name         = "eth0"
+    rate_limit   = 0
+    vlan_id      = 0
+  }
+  operating_system {
+    template_file_id = ""
+    type             = "debian"
+  }
+}
+
+# __generated__ by OpenTofu
+resource "proxmox_virtual_environment_container" "syncthing" {
+  delete_unreferenced_disks_on_destroy = false
+  description                          = ""
+  environment_variables                = {}
+  hook_script_file_id                  = ""
+  migrate                              = false
+  node_name                            = "proxmox"
+  pool_id                              = null
+  protection                           = false
+  purge_on_destroy                     = true
+  start_on_boot                        = true
+  started                              = true
+  tags                                 = []
+  template                             = false
+  timeout_clone                        = 1800
+  timeout_create                       = 1800
+  timeout_delete                       = 60
+  timeout_migrate                      = 1800
+  timeout_update                       = 1800
+  unprivileged                         = true
+  vm_id                                = null
+  console {
+    enabled   = true
+    tty_count = 2
+    type      = "tty"
+  }
+  disk {
+    acl           = false
+    datastore_id  = "local-lvm"
+    mount_options = []
+    quota         = false
+    replicate     = true
+    size          = 10
+  }
+  features {
+    fuse    = false
+    keyctl  = false
+    mknod   = false
+    mount   = []
+    nesting = true
+  }
+  initialization {
+    entrypoint = ""
+    hostname   = "syncthing"
+    ip_config {
+      ipv4 {
+        address = "192.168.1.125/24"
+        gateway = "192.168.1.1"
+      }
+    }
+  }
+  memory {
+    dedicated = 512
+    swap      = 512
+  }
+  network_interface {
+    bridge       = "vmbr0"
+    enabled      = true
+    firewall     = true
+    host_managed = false
+    mac_address  = "BC:24:11:FD:5A:33"
+    mtu          = 0
+    name         = "eth0"
+    rate_limit   = 0
+    vlan_id      = 0
+  }
+  operating_system {
+    template_file_id = ""
+    type             = "alpine"
+  }
+}
+
+# __generated__ by OpenTofu
+resource "proxmox_virtual_environment_vm" "nextcloud" {
+  acpi                                 = true
+  bios                                 = "seabios"
+  boot_order                           = ["scsi0", "scsi1"]
+  delete_unreferenced_disks_on_destroy = true
+  description                          = "<div align='center'>\n  <a href='https://community-scripts.org' target='_blank' rel='noopener noreferrer'>\n    <img src='https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/misc/images/logo-81x112.png' alt='Logo' style='width:81px;height:112px;'/>\n  </a>\n\n  <h2 style='font-size: 24px; margin: 20px 0;'>Nextcloud VM</h2>\n\n  <p style='margin: 16px 0;'>\n    <a href='https://ko-fi.com/community_scripts' target='_blank' rel='noopener noreferrer'>\n      <img src='https://img.shields.io/badge/&#x2615;-Buy us a coffee-blue' alt='spend Coffee' />\n    </a>\n  </p>\n  \n  <span style='margin: 0 10px;'>\n    <i class=\"fa fa-github fa-fw\" style=\"color: #f5f5f5;\"></i>\n    <a href='https://github.com/community-scripts/ProxmoxVE' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>GitHub</a>\n  </span>\n  <span style='margin: 0 10px;'>\n    <i class=\"fa fa-comments fa-fw\" style=\"color: #f5f5f5;\"></i>\n    <a href='https://github.com/community-scripts/ProxmoxVE/discussions' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>Discussions</a>\n  </span>\n  <span style='margin: 0 10px;'>\n    <i class=\"fa fa-exclamation-circle fa-fw\" style=\"color: #f5f5f5;\"></i>\n    <a href='https://github.com/community-scripts/ProxmoxVE/issues' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>Issues</a>\n  </span>\n</div>"
+  hook_script_file_id                  = ""
+  hotplug                              = null
+  keyboard_layout                      = "en-us"
+  kvm_arguments                        = ""
+  mac_addresses                        = ["00:00:00:00:00:00", "02:00:CB:E2:1A:5F"]
+  machine                              = ""
+  migrate                              = false
+  name                                 = "nextcloud-vm"
+  network_device = [{
+    bridge       = "vmbr0"
+    disconnected = false
+    enabled      = true
+    firewall     = false
+    mac_address  = "02:00:CB:E2:1A:5F"
+    model        = "virtio"
+    mtu          = 0
+    queues       = 0
+    rate_limit   = 0
+    trunks       = ""
+    vlan_id      = 0
+  }]
+  node_name           = "proxmox"
+  on_boot             = true
+  pool_id             = ""
+  protection          = false
+  purge_on_destroy    = true
+  reboot              = false
+  reboot_after_update = true
+  scsi_hardware       = "virtio-scsi-pci"
+  started             = true
+  stop_on_destroy     = false
+  tablet_device       = false
+  tags                = ["community-script"]
+  template            = false
+  timeout_clone       = 1800
+  timeout_create      = 1800
+  timeout_migrate     = 1800
+  timeout_reboot      = 1800
+  timeout_shutdown_vm = 1800
+  timeout_start_vm    = 1800
+  timeout_stop_vm     = 300
+  vm_id               = 164
+  agent {
+    enabled = true
+    timeout = "15m"
+    trim    = false
+    type    = "virtio"
+  }
+  cpu {
+    affinity     = ""
+    architecture = ""
+    cores        = 3
+    flags        = []
+    hotplugged   = 0
+    limit        = 0
+    numa         = false
+    sockets      = 1
+    type         = "kvm64"
+    units        = 0
+  }
+  disk {
+    aio               = "io_uring"
+    backup            = true
+    cache             = "none"
+    datastore_id      = "HDD1"
+    discard           = "on"
+    file_format       = "raw"
+    file_id           = ""
+    import_from       = ""
+    interface         = "scsi0"
+    iothread          = false
+    path_in_datastore = "vm-164-disk-1"
+    queues            = 0
+    replicate         = true
+    serial            = ""
+    size              = 600
+    ssd               = true
+  }
+  disk {
+    aio               = "io_uring"
+    backup            = true
+    cache             = "none"
+    datastore_id      = "HDD1"
+    discard           = "on"
+    file_format       = "raw"
+    file_id           = ""
+    import_from       = ""
+    interface         = "scsi1"
+    iothread          = false
+    path_in_datastore = "vm-164-disk-2"
+    queues            = 0
+    replicate         = true
+    serial            = ""
+    size              = 0
+    ssd               = true
+  }
+  efi_disk {
+    datastore_id      = "HDD1"
+    file_format       = "raw"
+    pre_enrolled_keys = false
+    type              = "4m"
+  }
+  memory {
+    dedicated      = 4096
+    floating       = 0
+    hugepages      = ""
+    keep_hugepages = false
+    shared         = 0
+  }
+  operating_system {
+    type = "l26"
+  }
+}
+
+# __generated__ by OpenTofu
+resource "proxmox_virtual_environment_container" "pihole" {
+  delete_unreferenced_disks_on_destroy = false
+  description                          = "<div align='center'>\n  <a href='https://community-scripts.org' target='_blank' rel='noopener noreferrer'>\n    <img src='https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/misc/images/logo-81x112.png' alt='Logo' style='width:81px;height:112px;'/>\n  </a>\n\n  <h2 style='font-size: 24px; margin: 20px 0;'>Pihole LXC</h2>\n\n  <p style='margin: 16px 0;'>\n    <a href='https://community-scripts.org/donate' target='_blank' rel='noopener noreferrer'>\n      <img src='https://img.shields.io/badge/❤️-Sponsoring%20%26%20Donations-FF5E5B' alt='Sponsoring and donations' />\n    </a>\n  </p>\n\n  <p style='margin: 12px 0;'>\n    <a href='https://community-scripts.org/scripts/pihole' target='_blank' rel='noopener noreferrer'>\n      <img src='https://img.shields.io/badge/📦-Open%20Script%20Page-00617f' alt='Open script page' />\n    </a>\n  </p>\n\n  <span style='margin: 0 10px;'>\n    <i class=\"fa fa-github fa-fw\" style=\"color: #f5f5f5;\"></i>\n    <a href='https://github.com/community-scripts/ProxmoxVE' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>GitHub</a>\n  </span>\n  <span style='margin: 0 10px;'>\n    <i class=\"fa fa-comments fa-fw\" style=\"color: #f5f5f5;\"></i>\n    <a href='https://github.com/community-scripts/ProxmoxVE/discussions' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>Discussions</a>\n  </span>\n  <span style='margin: 0 10px;'>\n    <i class=\"fa fa-exclamation-circle fa-fw\" style=\"color: #f5f5f5;\"></i>\n    <a href='https://github.com/community-scripts/ProxmoxVE/issues' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>Issues</a>\n  </span>\n</div>\n"
+  environment_variables                = {}
+  hook_script_file_id                  = ""
+  migrate                              = false
+  node_name                            = "proxmox"
+  pool_id                              = null
+  protection                           = false
+  purge_on_destroy                     = true
+  start_on_boot                        = true
+  started                              = true
+  tags                                 = ["adblock", "community-script"]
+  template                             = false
+  timeout_clone                        = 1800
+  timeout_create                       = 1800
+  timeout_delete                       = 60
+  timeout_migrate                      = 1800
+  timeout_update                       = 1800
+  unprivileged                         = true
+  vm_id                                = null
+  console {
+    enabled   = true
+    tty_count = 2
+    type      = "tty"
+  }
+  disk {
+    acl           = false
+    datastore_id  = "local-lvm"
+    mount_options = []
+    quota         = false
+    replicate     = true
+    size          = 2
+  }
+  features {
+    fuse    = false
+    keyctl  = true
+    mknod   = false
+    mount   = []
+    nesting = true
+  }
+  initialization {
+    entrypoint = ""
+    hostname   = "pihole"
+    ip_config {
+      ipv4 {
+        address = "192.168.1.102/24"
+        gateway = "192.168.1.1"
+      }
+    }
+  }
+  memory {
+    dedicated = 512
+    swap      = 512
+  }
+  network_interface {
+    bridge       = "vmbr0"
+    enabled      = true
+    firewall     = false
+    host_managed = false
+    mac_address  = "BC:24:11:63:B0:DA"
+    mtu          = 0
+    name         = "eth0"
+    rate_limit   = 0
+    vlan_id      = 0
+  }
+  operating_system {
+    template_file_id = ""
+    type             = "debian"
+  }
+}
+
+# __generated__ by OpenTofu
+resource "proxmox_virtual_environment_container" "plane" {
+  delete_unreferenced_disks_on_destroy = false
+  description                          = "\n<div align='center'>\n  <a href='https://community-scripts.org' target='_blank' rel='noopener noreferrer'>\n    <img src='https://raw.githubusercontent.com/community-scripts/core/main/images/logo-description.png' alt='Community-Scripts' width='192' height='112' style='width:192px;height:112px;'/>\n  </a>\n\n  <h2 style='font-size: 24px; margin: 20px 0;'>Plane LXC</h2>\n\n  <p style='margin: 16px 0;'>\n    <a href='https://community-scripts.org/donate' target='_blank' rel='noopener noreferrer'>\n      <img src='https://img.shields.io/badge/%E2%9D%A4%EF%B8%8F-Sponsoring%20%26%20Donations-FF5E5B' alt='Sponsoring and donations' />\n    </a>\n  </p>\n\n  <p style='margin: 12px 0;'>\n    <a href='https://community-scripts.org/scripts/plane' target='_blank' rel='noopener noreferrer'>\n      <img src='https://img.shields.io/badge/%F0%9F%93%A6-Open%20Script%20Page-00617f' alt='Open script page' />\n    </a>\n  </p>\n\n  <span style='margin: 0 10px;'>\n    <i class=\"fa fa-github fa-fw\" style=\"color: #f5f5f5;\"></i>\n    <a href='https://github.com/community-scripts/ProxmoxVE' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>GitHub</a>\n  </span>\n  <span style='margin: 0 10px;'>\n    <i class=\"fa fa-comments fa-fw\" style=\"color: #f5f5f5;\"></i>\n    <a href='https://github.com/community-scripts/ProxmoxVE/discussions' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>Discussions</a>\n  </span>\n  <span style='margin: 0 10px;'>\n    <i class=\"fa fa-exclamation-circle fa-fw\" style=\"color: #f5f5f5;\"></i>\n    <a href='https://github.com/community-scripts/ProxmoxVE/issues' target='_blank' rel='noopener noreferrer' style='text-decoration: none; color: #00617f;'>Issues</a>\n  </span>\n</div>\n"
+  environment_variables                = {}
+  hook_script_file_id                  = ""
+  migrate                              = false
+  node_name                            = "proxmox"
+  pool_id                              = null
+  protection                           = false
+  purge_on_destroy                     = true
+  start_on_boot                        = true
+  started                              = true
+  tags                                 = ["community-script", "project-management"]
+  template                             = false
+  timeout_clone                        = 1800
+  timeout_create                       = 1800
+  timeout_delete                       = 60
+  timeout_migrate                      = 1800
+  timeout_update                       = 1800
+  unprivileged                         = true
+  vm_id                                = null
+  console {
+    enabled   = true
+    tty_count = 2
+    type      = "tty"
+  }
+  cpu {
+    architecture = "amd64"
+    cores        = 4
+    limit        = 0
+    units        = 0
+  }
+  disk {
+    acl           = false
+    datastore_id  = "HDD1"
+    mount_options = []
+    quota         = false
+    replicate     = true
+    size          = 16
+  }
+  features {
+    fuse    = false
+    keyctl  = true
+    mknod   = false
+    mount   = []
+    nesting = true
+  }
+  initialization {
+    entrypoint = ""
+    hostname   = "plane"
+    ip_config {
+      ipv4 {
+        address = "192.168.1.106/24"
+        gateway = "192.168.1.1"
+      }
+    }
+  }
+  memory {
+    dedicated = 6144
+    swap      = 512
+  }
+  network_interface {
+    bridge       = "vmbr0"
+    enabled      = true
+    firewall     = false
+    host_managed = false
+    mac_address  = "BC:24:11:3C:9F:48"
+    mtu          = 0
+    name         = "eth0"
+    rate_limit   = 0
+    vlan_id      = 0
+  }
+  operating_system {
+    template_file_id = ""
+    type             = "debian"
+  }
+}

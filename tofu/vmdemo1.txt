@@ -1,0 +1,40 @@
+resource "proxmox_vm_qemu" "srv_demo_1" {
+        name = "srv-demo-1"
+        desc = "Ubuntu-Server"
+        target_node = "PMX4"
+        sshkeys = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCj8ipwPHVSI/yvERzILBD52zL1jj6Ja3ptWlVhR0WK6ElBekwKL314Sps79xAitJb>
+        agent = 1
+        clone = "ubuntu2204-ci"
+        qemu_os = "l26"
+        # this l26 is a small l like linux
+        cores = 2
+        sockets = 1
+        cpu = "host"
+        memory = 8096
+        scsihw = "virtio-scsi-pci"
+
+        vga {
+                type = "std"
+        }
+
+        disk {
+                storage = "vm_nvme"
+                type = "scsi"
+                size = "83212M"
+                discard = "on"
+                ssd = "1"
+        }
+
+        network {
+                bridge = "vmbr0"
+                model = "virtio"
+        }
+
+        ## must match the template
+
+        os_type = "cloud-init"
+        ipconfig0 = "ip=dhcp"
+        nameserver = "192.168.110.61"
+        ciuser = "tk"
+}
+

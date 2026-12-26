@@ -1,30 +1,29 @@
+variable "proxmox_endpoint" {
+  type = string
+}
+
+variable "proxmox_api_token" {
+  type = string
+  sensitive = true
+}
+
+
 terraform {
-required_providers {
-  proxmox = {
-    source = "telmate/proxmox"
-    version = "2.9.14"
+  required_providers {
+    proxmox = {
+      source  = "bpg/proxmox"
+      version = "~> 0.127.0" # x-release-please-version
     }
   }
 }
 
-variable "proxmox_api_url" {
-  type = string
-}
-
-variable "proxmox_api_token_id" {
-  type = string
-  sensitive = true
-}
-
-variable "proxmox_api_token_secret" {
-  type =  string
-  sensitive = true
-}
-
 provider "proxmox" {
-  pm_api_url= var.proxmox_api_url
-  pm_api_token_id = var.proxmox_api_token_id
-  pm_api_token_secret = var.proxmox_api_token_secret
-  pm_tls_insecure = true
+  endpoint  = var.proxmox_endpoint
+  api_token = var.proxmox_api_token
+  # api_token = "user@realm!tokenid=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+
+
+  # because self-signed TLS certificate is in use
+  insecure = true
 }
 
