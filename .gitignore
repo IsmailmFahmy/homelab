@@ -1,3 +1,4 @@
 tofu/.terraform.lock.hcl
+tofu/.terraform.tfstate
 tofu/.terraform
 tofu/*.auto.tfvars

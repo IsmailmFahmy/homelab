@@ -7,12 +7,30 @@ variable "proxmox_api_token" {
   sensitive = true
 }
 
+variable "nginxproxymanager_url" {
+  type = string
+}
+
+
+variable "nginxproxymanager_email" {
+  type = string
+}
+
+variable "nginxproxymanager_password" {
+  type = string
+  sensitive = true
+}
 
 terraform {
+  # required_version = "> 1.15"
   required_providers {
     proxmox = {
       source  = "bpg/proxmox"
       version = "~> 0.127.0" # x-release-please-version
+    }
+    nginxproxymanager = {
+      source  = "Sander0542/nginxproxymanager"
+      version = "1.4.0"
     }
   }
 }
@@ -26,4 +44,12 @@ provider "proxmox" {
   # because self-signed TLS certificate is in use
   insecure = true
 }
+
+
+provider "nginxproxymanager" {
+  url  = var.nginxproxymanager_url
+  username = var.nginxproxymanager_email
+  password = var.nginxproxymanager_password
+}
+
 

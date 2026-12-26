@@ -40,3 +40,30 @@ resource "proxmox_virtual_environment_container" "plane" {
     ignore_changes  = [description, operating_system[0].template_file_id]
   }
 }
+
+resource "nginxproxymanager_proxy_host" "plane" {
+  domain_names = ["plane.parac.fyi"]
+
+  forward_scheme = "http"
+  forward_host   = proxmox_virtual_environment_container.plane.ipv4.eth0
+  forward_port   = 80
+
+  caching_enabled         = true
+  allow_websocket_upgrade = true
+  block_exploits          = true
+
+
+  certificate_id  = 39
+  ssl_forced      = true
+  hsts_enabled    = false
+  hsts_subdomains = false
+  http2_support   = true
+
+  advanced_config = <<EOT
+client_max_body_size 20m;
+proxy_buffering off;
+proxy_read_timeout 300s;
+EOT
+
+}
+
