@@ -1,5 +1,5 @@
 resource "cloudflare_zero_trust_tunnel_cloudflared" "homelab" {
-  account_id = var.cloudflare_account_id
+  account_id = local.cloudflare_account_id
   name       = "Homelab"
   config_src = "cloudflare"
 
@@ -14,7 +14,7 @@ locals {
 }
 
 resource "cloudflare_zero_trust_tunnel_cloudflared_config" "homelab" {
-  account_id = var.cloudflare_account_id
+  account_id = local.cloudflare_account_id
   tunnel_id  = cloudflare_zero_trust_tunnel_cloudflared.homelab.id
 
   config = {

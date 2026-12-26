@@ -53,7 +53,8 @@ resource "nginxproxymanager_proxy_host" "plane" {
   block_exploits          = true
 
 
-  certificate_id  = 39
+  # certificate_id  = nginxproxymanager_certificate_letsencrypt.wildcard.id
+  certificate_id  = 41
   ssl_forced      = true
   hsts_enabled    = false
   hsts_subdomains = false

@@ -1,31 +1,11 @@
-variable "proxmox_endpoint" { type = string }
-variable "proxmox_api_token" {
+variable "bws_token" {
   type = string
-  sensitive = true
+  sensitive = true 
 }
-variable "nginxproxymanager_url" { type = string }
-variable "nginxproxymanager_email" { type = string }
-variable "nginxproxymanager_password" {
-  type = string
-  sensitive = true
+
+locals {
+  cloudflare_account_id = "ff74f28a3e22651085531ffab0aaa4d0"
 }
-variable "cloudflare_api_token" {
-  type = string
-  sensitive = true
-}
-variable "cloudflare_account_id" { type = string }
-
-# variable "r2_access_key_id" {
-#   type      = string
-#   sensitive = true
-# }
-#
-# variable "r2_secret_access_key" {
-#   type      = string
-#   sensitive = true
-# }
-
-
 terraform {
   # required_version = "> 1.15"
   required_providers {
@@ -41,14 +21,16 @@ terraform {
       source  = "cloudflare/cloudflare"
       version = "5.30.0"
     }
+    bitwarden-secrets = {
+      source  = "bitwarden/bitwarden-secrets"
+      version = "1.0.1"
+    }
   }
 }
 
 provider "proxmox" {
-  endpoint  = var.proxmox_endpoint
-  api_token = var.proxmox_api_token
-  # api_token = "user@realm!tokenid=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-
+  endpoint  = "https://proxmox.parac.fyi"
+  api_token = data.bitwarden-secrets_secret.proxmox_api_token.value
 
   # because self-signed TLS certificate is in use
   insecure = true
@@ -56,19 +38,26 @@ provider "proxmox" {
 
 
 provider "nginxproxymanager" {
-  url  = var.nginxproxymanager_url
-  username = var.nginxproxymanager_email
-  password = var.nginxproxymanager_password
+  url  = "http://npm.parac.fyi:81"
+  username = "homelab@parac.fyi"
+  password = data.bitwarden-secrets_secret.nginxproxymanager_password.value
 }
 
 provider "cloudflare" {
-  api_token = var.cloudflare_api_token
+  api_token = data.bitwarden-secrets_secret.cloudflare_api_token.value
+
+}
+provider "bitwarden-secrets" {
+  api_url         = "https://api.bitwarden.eu"
+  identity_url    = "https://identity.bitwarden.eu"
+  access_token    = var.bws_token
+  organization_id = "365b960c-be71-439f-848a-b52c00f65ebe"
 }
 
 # Terraform State
 
 resource "cloudflare_r2_bucket" "tfstate" {
-  account_id = var.cloudflare_account_id
+  account_id = local.cloudflare_account_id
   name       = "tfstate"
 
   lifecycle {
@@ -81,7 +70,7 @@ terraform {
     bucket    = "tfstate"
     key       = "homelab/terraform.tfstate"
     region    = "auto"
-    endpoints = { s3 = "https://${var.cloudflare_account_id}.r2.cloudflarestorage.com" }
+    endpoints = { s3 = "https://${local.cloudflare_account_id}.r2.cloudflarestorage.com" }
     profile = "r2"
     # access_key = var.r2_access_key_id
     # secret_key = var.r2_secret_access_key
