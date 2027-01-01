@@ -2,8 +2,8 @@ resource "proxmox_virtual_environment_vm" "docker" {
   node_name = "proxmox"
   name = "docker"
   vm_id = 180
-  started = false
-  on_boot = false
+  started = true
+  on_boot = true
   scsi_hardware = "virtio-scsi-single"
   boot_order = ["scsi0", "ide2", "net0"]
   network_device {
@@ -12,6 +12,9 @@ resource "proxmox_virtual_environment_vm" "docker" {
     mac_address = "BC:24:11:CE:61:41"
   }
 
+  agent {
+    enabled = true
+  }
   cpu {
     type = "x86-64-v2-AES"
   }

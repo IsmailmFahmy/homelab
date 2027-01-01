@@ -55,8 +55,12 @@ resource "nginxproxymanager_proxy_host" "immich" {
   domain_names = ["immich.parac.fyi"]
 
   forward_scheme = "http"
-  forward_host   = proxmox_virtual_environment_container.immich.ipv4.eth0
-  forward_port   = 2283
+  # forward_host   = proxmox_virtual_environment_container.immich.ipv4.eth0
+  # forward_port   = 2283
+
+  # This is immich-upload-optimizer on the docker vm
+  forward_host   = proxmox_virtual_environment_vm.docker.ipv4_addresses[1][0]
+  forward_port   = 2284
 
   caching_enabled         = true
   allow_websocket_upgrade = true
